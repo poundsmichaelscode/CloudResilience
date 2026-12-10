@@ -259,7 +259,7 @@ data "aws_iam_policy_document" "worker" {
     resources = [aws_sqs_queue.events.arn]
   }
   statement {
-    actions = ["s3:HeadObject", "s3:GetObject"]
+    actions = ["s3:GetObject"]
     resources = ["${aws_s3_bucket.documents.arn}/*"]
   }
   statement {
