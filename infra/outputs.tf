@@ -1,0 +1,9 @@
+output "alb_url" { value = "http://${aws_lb.api.dns_name}" }
+output "vpc_id" { value = aws_vpc.main.id }
+output "public_subnet_ids" { value = aws_subnet.public[*].id }
+output "private_subnet_ids" { value = aws_subnet.private[*].id }
+output "bucket_name" { value = aws_s3_bucket.documents.id }
+output "dynamodb_table_name" { value = aws_dynamodb_table.documents.name }
+output "lambda_function_name" { value = aws_lambda_function.worker.function_name }
+output "queue_url" { value = aws_sqs_queue.events.url }
+output "dead_letter_queue_url" { value = aws_sqs_queue.dlq.url }
