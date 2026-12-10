@@ -51,7 +51,7 @@ cd infra
 cp terraform.tfvars.example terraform.tfvars
 aws sts get-caller-identity
 terraform init
-terraform fmt -check
+terraform fmt -recursive
 terraform validate
 terraform plan -out=tfplan
 # Review resource list, monthly cost estimate and account carefully first.
