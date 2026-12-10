@@ -16,3 +16,6 @@ crash.log
 secrets/
 *.zip
 *.tfplan
+
+__pycache__/
+*.pyc
