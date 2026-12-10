@@ -14,7 +14,9 @@ Provide secure document upload initiation and processing status APIs, direct-to-
 
 Clients -> HTTPS ALB -> stateless TypeScript API on EC2 Auto Scaling (two AZs) -> DynamoDB + S3 presigned upload. S3 ObjectCreated -> SQS standard queue -> TypeScript Lambda processor -> DynamoDB. SQS DLQ retains failed messages. CloudWatch monitors the components.
 
-Terraform implementation and lab deployment: [infra/terraform](infra/terraform/README.md). Lambda implementation: [lambda/handler.py](lambda/handler.py). The EC2 web tier is a read-only demo API, not yet an authenticated document-upload/status API.\n\nSee [architecture](docs/architecture/overview.md), [requirements](docs/requirements/requirements.md), [threat model](docs/security/threat-model.md), [ADR](docs/adr/0001-architecture-decisions.md), and [cost decisions](docs/cost/cost-strategy.md).
+Terraform implementation and lab deployment: [infra/terraform](infra/terraform/README.md). Lambda implementation: [lambda/handler.py](lambda/handler.py). The EC2 web tier is a read-only demo API, not yet an authenticated document-upload/status API.
+
+See [architecture](docs/architecture/overview.md), [requirements](docs/requirements/requirements.md), [threat model](docs/security/threat-model.md), [ADR](docs/adr/0001-architecture-decisions.md), and [cost decisions](docs/cost/cost-strategy.md).
 
 ## Initial engineering decisions
 
