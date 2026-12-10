@@ -72,7 +72,7 @@ resource "aws_security_group" "alb" {
   name_prefix = "\${local.name}-alb-"
   vpc_id      = aws_vpc.app.id
   ingress { description = "HTTP demo only", from_port = 80, to_port = 80, protocol = "tcp", cidr_blocks = ["0.0.0.0/0"] }
-  egress  { from_port = 8080, to_port = 8080, protocol = "tcp", security_groups = [aws_security_group.web.id] }
+  egress  { from_port = 8080, to_port = 8080, protocol = "tcp", cidr_blocks = ["10.40.0.0/16"] }
   lifecycle { create_before_destroy = true }
 }
 resource "aws_security_group" "web" {
